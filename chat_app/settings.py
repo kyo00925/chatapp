@@ -131,3 +131,11 @@ LOGIN_REDIRECT_URL = "friends"  # ログイン成功後に遷移するページ�
 LOGOUT_REDIRECT_URL = "index"  # ログアウト後に遷移するページを指定（ログアウトはあとで実装する）
 MEDIA_ROOT = BASE_DIR / "media"
 MEDIA_URL = "/media/"
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+# ...
+try:
+    from .local_settings import *
+except ImportError:
+    # local_settings.py が存在しなくてもエラーにならないようにする
+    pass
